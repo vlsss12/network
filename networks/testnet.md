@@ -11,6 +11,16 @@ These values identify FLOP Testnet. Compare them with what your wallet, node or 
 | Token | FLOP, 18 decimals |
 | SS58 prefix | 42 |
 
+## Apple Silicon calibration
+
+The [Testnet miner installer](https://docs.flop.network/docs/run-miner?network=testnet) uses MLX on Apple Silicon.
+With the 14 December 2026 release, `verified_locally` means the GPU passed the local check.
+This check does not register or sponsor a miner, start model serving, or qualify the machine for paid work.
+
+Submitting a calibration requires a dedicated miner account that is already registered and bonded on Testnet.
+Devnet registration does not carry over. For a signed run, `submitted` with `verification: unconfirmed` means the replies were sent.
+Check for the observer’s `shadow_probe_ok` for each device before treating calibration as accepted.
+
 ## Test GPU miner discovery and inference
 
 [Check two public model listings, send a request to each and set up model routes on a miner](testnet-model-routes.md). Catalog checks require no wallet or API key.
