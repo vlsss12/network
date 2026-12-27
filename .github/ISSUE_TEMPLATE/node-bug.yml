@@ -39,7 +39,9 @@ body:
     id: what
     attributes:
       label: What happened
-      description: What you did, what you expected, what you got instead.
+      description: >-
+        What did you do, what did you expect, and what happened? If you were checking a
+        model, include its ID, the context window (if shown), and the last step you saw.
     validations:
       required: true
   - type: textarea
@@ -47,18 +49,24 @@ body:
     attributes:
       label: Hardware and drivers
       description: >-
-        OS and kernel; for miners also GPU model and count, driver, CUDA version, and serving
-        backend (e.g. vLLM version).
+        Include the OS and kernel version. For Apple silicon miners, give the chip,
+        unified memory, macOS version, and MLX version. For other miners, include the
+        GPU model and count, driver, CUDA version if applicable, and serving backend version.
       placeholder: |
         Ubuntu 24.04, 6.8.0
         1x L40S, driver 570.x, CUDA 12.8, vLLM 0.x
+
+        macOS 27.3, Apple M2, 8 GiB unified memory, MLX 0.33.0
     validations:
       required: true
   - type: textarea
     id: logs
     attributes:
       label: Logs
-      description: The relevant lines, not the whole file. Redact keys and seeds.
+      description: >-
+        Paste only the relevant lines. If the machine restarted, include the timestamp
+        with time zone and the last error, if any. Omit full system reports.
+        Redact keys, seeds, tokens, and passwords.
       render: shell
     validations:
       required: true
